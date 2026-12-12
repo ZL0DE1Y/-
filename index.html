@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNOW EXTREME — Магазин зимнего спорта</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071321;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px;
+ background:#102a40;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+}
+.logo{font-size:27px;font-weight:bold;color:#00d9ff}
+nav a{color:white;text-decoration:none;margin:10px}
+.hero{
+ text-align:center;
+ padding:100px 20px;
+ background:linear-gradient(135deg,#06334b,#087b9b,#101c35);
+}
+.hero h1{font-size:48px}
+.hero p{font-size:19px}
+button{
+ background:#00c8ed;
+ border:0;
+ padding:13px 22px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+ color:#00131c;
+}
+button:hover{background:#fff}
+section{padding:45px 7%}
+h2{text-align:center;font-size:32px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:22px;
+}
+.card{
+ background:#132b40;
+ padding:20px;
+ border-radius:15px;
+ text-align:center;
+ border:1px solid #24445e;
+}
+.card .pic{font-size:75px}
+.price{font-size:24px;color:#00d9ff;font-weight:bold}
+.card p{color:#c6d9e7}
+.pranks{
+ background:#102a40;
+ text-align:center;
+ border-radius:15px;
+ padding:30px;
+}
+.pranks a{
+ display:inline-block;
+ color:#00d9ff;
+ margin:15px;
+ cursor:pointer;
+ text-decoration:underline;
+}
+footer{
+ background:#030b13;
+ text-align:center;
+ padding:30px;
+ color:#8baabd;
+}
+#scare{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#8b0000;
+ z-index:999;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+}
+#scare .monster{
+ font-size:clamp(100px,30vw,260px);
+ animation:shake .08s infinite;
+}
+#scare h1{font-size:40px;color:white}
+@keyframes shake{
+ 0%{transform:translate(5px,5px) rotate(4deg)}
+ 50%{transform:translate(-5px,-5px) rotate(-4deg)}
+ 100%{transform:translate(5px,-5px)}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">❄ SNOW EXTREME</div>
+ <nav>
+  <a href="#home">Главная</a>
+  <a href="#catalog">Каталог</a>
+  <a href="#about">О нас</a>
+  <a href="#fun">Сюрпризы</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <h1>ПОКОРЯЙ ГОРЫ!</h1>
+ <p>Лыжи, сноуборды и всё для зимнего экстрима</p>
+ <button onclick="document.getElementById('catalog').scrollIntoView()">
+  Смотреть товары
+ </button>
+</div>
+
+<section id="catalog">
+<h2>🎿 Наш каталог</h2>
+<div class="products">
+
+<div class="card">
+ <div class="pic">🎿</div>
+ <h3>Atomic Redster</h3>
+ <p>Профессиональные горные лыжи. Отличная управляемость.</p>
+ <div class="price">39 990 ₽</div>
+ <button onclick="buy('Atomic Redster')">Купить</button>
+</div>
+
+<div class="card">
+ <div class="pic">🏂</div>
+ <h3>Burton Custom</h3>
+ <p>Универсальный сноуборд для катания по склонам.</p>
+ <div class="price">45 500 ₽</div>
+ <button onclick="buy('Burton Custom')">Купить</button>
+</div>
+
+<div class="card">
+ <div class="pic">🥽</div>
+ <h3>Snow Goggles</h3>
+ <p>Маска с защитой от ультрафиолета.</p>
+ <div class="price">4 990 ₽</div>
+ <button onclick="buy('Snow Goggles')">Купить</button>
+</div>
+
+<div class="card">
+ <div class="pic">🧤</div>
+ <h3>Winter Pro</h3>
+ <p>Тёплые зимние перчатки для экстремального спорта.</p>
+ <div class="price">2 490 ₽</div>
+ <button onclick="buy('Winter Pro')">Купить</button>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<h2>❄ Почему мы?</h2>
+<div class="card">
+ <p>✔ Большой выбор зимнего оборудования</p>
+ <p>✔ Выгодные цены</p>
+ <p>✔ Качественная экипировка</p>
+ <p>✔ Доставка по всей России</p>
+</div>
+</section>
+
+<section id="fun">
+<h2>👻 Секретный раздел</h2>
+<div class="pranks">
+ <h3>Тут спрятаны секретные предложения!</h3>
+ <p>Некоторые ссылки ведут на шуточные сюрпризы.</p>
+
+ <a href="#" onclick="fakeLink(event)">
+  🎁 Получить скидку 99%
+ </a>
+
+ <a href="#" onclick="fakeLink(event)">
+  💰 Забрать бесплатный сноуборд
+ </a>
+
+ <a href="#" onclick="fakeLink(event)">
+  🔐 Проверить секретную акцию
+ </a>
+
+ <p style="color:#ff6464">
+
+ </p>
+</div>
+</section>
+
+<div id="scare">
+ <div class="monster">👹</div>
+ <h1>ТЫ ПОПАЛСЯ!!!</h1>
+ <p>Это был шуточный скример 😂</p>
+ <button onclick="closeScare()">Вернуться на сайт</button>
+</div>
+
+<footer>
+ <h3>SNOW EXTREME ❄</h3>
+ <p>Магазин зимнего спорта © 2026</p>
+ <p>Катайтесь безопасно!</p>
+</footer>
+
+<script>
+function buy(product){
+ alert("Вы выбрали: "+product+
+ "\nЭто демонстрационный магазин. Заказ не оформляется.");
+}
+
+function fakeLink(event){
+ event.preventDefault();
+ if(confirm("Секретная акция! Готов увидеть сюрприз?")){
+  document.getElementById("scare").style.display="flex";
+  try{
+   const audio = new AudioContext();
+   const oscillator=audio.createOscillator();
+   const gain=audio.createGain();
+   oscillator.type="sawtooth";
+   oscillator.frequency.value=180;
+   gain.gain.value=0.12;
+   oscillator.connect(gain);
+   gain.connect(audio.destination);
+   oscillator.start();
+   oscillator.stop(audio.currentTime+0.5);
+  }catch(e){}
+ }
+}
+
+function closeScare(){
+ document.getElementById("scare").style.display="none";
+}
+</script>
+
+</body>
+</html>
